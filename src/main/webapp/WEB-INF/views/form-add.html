@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Edit</title>
+    <style>
+        p{
+            color: red;
+        }
+    </style>
+</head>
+<body>
+<form action="" th:action="@{/students/add}" method="post" th:object="${student}">
+    <label for="">Id</label>
+    <input type="text" th:field="${student.id}">
+    <p th:if="${#fields.hasErrors('id')}" th:text="*{#fields.errors('id')[0]}"></p>
+    <br>
+
+    <label for="">Name</label>
+    <input type="text" th:field="${student.name}">
+    <p th:if="${#fields.hasErrors('name')}" th:text="*{#fields.errors('name')[0]}"></p>
+
+    <br>
+    <label for="">Age</label>
+    <input type="number" th:field="${student.age}">
+    <p th:if="${#fields.hasErrors('age')}" th:text="*{#fields.errors('age')[0]}"></p>
+
+
+    <br>
+    <button type="submit">Submit</button>
+
+</form>
+
+<button>
+    <a th:href="@{/students}">Quay lai danh sach sinh vien</a>
+</button>
+</body>
+</html>

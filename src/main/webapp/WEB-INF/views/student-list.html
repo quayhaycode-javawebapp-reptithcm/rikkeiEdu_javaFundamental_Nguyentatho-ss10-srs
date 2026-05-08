@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student List</title>
+</head>
+<body>
+<div th:replace="fragment/fragment :: heade"></div>
+<table border="1" cellpadding="20">
+    <thead>
+    <tr>
+        <th>id</th>
+        <th>name</th>
+        <th>age</th>
+        <th>action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="student : ${students}">
+        <td th:text="${student.id}"></td>
+        <td th:text="${student.name}"></td>
+        <td th:text="${student.age}"></td>
+        <td>
+            <button>
+                <a href="" th:href="@{/students/form-edit/{studentId}(studentId=${student.id})}">Edit</a>
+            </button>
+            <button onclick="confirm(message)">
+                <a href="" th:href="@{/students/delete/{studentID}(studentID=${student.id})}">Delete</a>
+            </button>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

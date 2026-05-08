@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Fragment</title>
+</head>
+<body>
+    <header th:fragment="heade" style="border: 2px; color: greenyellow; padding: 20px">
+        <h1>STUDENT PAGE</h1>
+        <button style="width: 100px; height: 40px">
+            <a th:href="@{/students/form-add}">
+                Them Sinh vien
+            </a>
+        </button>
+    </header>
+</body>
+</html>
